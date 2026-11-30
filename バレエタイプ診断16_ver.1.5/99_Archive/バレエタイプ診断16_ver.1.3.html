@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-85KFSMXSCN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-85KFSMXSCN');
+    </script>
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js">
+    </script>
+
+    <meta name="google-site-verification" content="o14Nw-myKvA0K3SRwv8pKl1T-o1iaBWEt3u3Vq9sFEs" />
+    <!-- サイト名を示す構造化データ -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "バレエタイプ診断16",
+        "url": "https://ballettypediagnosis16.github.io/"
+    }
+    </script>
+
+    <meta property="og:site_name" content="バレエタイプ診断16" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バレエタイプ診断16 | オススメのバレエ作品が見つかる16タイプ診断</title>
+    <meta name="description" content="バレエ版16タイプ診断です。28個の質問に答えるだけで、あなたの性格や価値観にぴったりのバレエ作品が分かります！「ドン・キホーテ」や「くるみ割り人形」、「パリの炎」や「ジゼル」など、あなたにオススメの作品をご紹介！">
+    <style>
+        /* 画面全体の共通設定 */
+        body {
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: 0 auto; /* 左右のマージンを自動にして、コンテンツ全体を中央寄せ */
+            padding: 30px 20px 15px 20px;
+            background-color: #fafafa;
+            min-height: 100vh;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 上部固定ヘッダーの設定 */
+        #sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            text-align: center;
+            padding: 16px 0;
+            background-color: #eef7f2;
+        }
+
+        /* ヘッダー直下に重なるグラデーションフェードアウト層 */
+        #sticky-header::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: linear-gradient(
+                to bottom,
+                rgba(238, 247, 242, 1) 0%,
+                rgba(238, 247, 242, 0) 100%
+            );
+
+            /* 透明部分を透過クリック可能に */
+            pointer-events: none;
+        }
+
+        /* ヘッダー内のタイトル文字 */
+        #sticky-header h1 {
+            margin: 0;
+            font-size: 37px;
+            font-weight: bold;
+            color: #333;
+            pointer-events: auto;
+        }
+
+        /* 質問画面を中央寄せにする設定 */
+        #quiz-screen {
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 40px);
+            mask-image: linear-gradient(to bottom, transparent 0px, black 40px);
+            padding-top: 20px;
+            padding-left: 10px;
+            padding-right: 10px;
+            padding-bottom: 50px;
+            display: flex;
+            flex-direction: column; /* 中の要素を上から下に縦に並べる */
+            align-items: center;    /* 縦に並んだ要素を 「左右中央」 に寄せる */
+            text-align: center;     /* テキスト事態も中央揃えにする */
+
+            background-color: rgba(235, 245, 240, 0.85);
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* 質問１つひとつのボックス */
+        .question {
+            width: 100%; /* 横幅いっぱいに広げる */
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            text-align: left; /* ★質問文と選択肢は左詰め */
+        }
+
+        /* ラジオボタンの選択肢の間隔を少しあける */
+        .question label {
+            margin: 0 15px;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        /* MBTI風の横並び選択エリア */
+        .mbti-options {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px ;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        /* 両端の「はい」「いいえ」の文字 */
+        .label-text {
+            font-size: 16px ;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .side-yes { color:#33ff66; margin-right: 10px; } /* 「はい」は緑系 */
+        .side-no { color: #ff0033; margin-left: 10px; } /* 「いいえ」は赤系 */
+
+        /* ラジオボタンを囲う丸枠のベース設定 */
+        .mbti-btn {
+            cursor: pointer;
+            border-radius: 50%;
+            border: 3px solid #ccc;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+            flex-shrink: 0;
+            aspect-ratio: 1 / 1;
+        }
+
+        .mbti-btn:hover {
+            border-color: #bdc3c7;
+        }
+
+        /* ラジオボタン自体の標準の「●」を消して、枠全体をボタンにする */
+        .mbti-btn input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* MBTIらしく外側に行くほどボタンを大きくする設定 */
+        .btn-large { width: 40px; height: 38px; }
+        .btn-medium { width: 32px; height: 30px; }
+        .btn-small { width: 24px; height: 22px; }
+
+        /* ラジオボタンがチェックされたときの色変化 */
+        /* 左側３つ（「はい」側）が選ばれたら緑色に */
+        .mbti-btn:has(input[type="radio"]:checked):nth-of-type(1),
+        .mbti-btn:has(input[type="radio"]:checked):nth-of-type(2),
+        .mbti-btn:has(input[type="radio"]:checked):nth-of-type(3) {
+            background-color: #ffffff;
+            border-color: #2ecc71;
+            border-width: 4px;
+            transform: scale(1.08);
+        }
+        /* 右側３つ（「いいえ」側）が選ばれたら赤色に */
+        .mbti-btn:has(input[type="radio"]:checked):nth-of-type(4),
+        .mbti-btn:has(input[type="radio"]:checked):nth-of-type(5),
+        .mbti-btn:has(input[type="radio"]:checked):nth-of-type(6) {
+            background-color: #ffffff;
+            border-color: #e74c3c;
+            border-width: 4px;
+            transform: scale(1.08);
+        }   
+
+        /* 質問文の文字の大きさと読みやすさを調整 */
+        .question p {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #333333;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        /* 診断するボタン・もう一度ボタンのデザイン */
+        button {
+            margin-top: 20px;
+            padding: 12px 40px; /* 上下左右の余白を広げて押しやすく */
+            font-size: 18px; /* 文字を少し大きく */
+            font-weight: bold;
+            background-color: #00BFFF;
+            color: white;
+            border: none;
+            border-radius: 25px; /* ボタンの角を丸くして今風のデザインに */
+            cursor: pointer;
+            transition: background 0.3s; /* ホバー時のアニメーション */
+        }
+
+        /* ボタンにマウスを乗せたときの色 */
+        button:hover {
+            background-color: #d35400;
+        }
+
+        /* 結果画面を中央寄せにする設定 */
+        #result-screen {
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0px, black 40px);
+            mask-image: linear-gradient(to bottom, transparent 0px, black 40px);
+            padding: 10px 15px 20px 15px !important; /* 上下余白の縮小 */
+            display: flex;
+            flex-direction: column; /* 中の要素を上から下に縦に並べる */
+            align-items: center;    /* 縦に並んだ要素を 「左右中央」 に寄せる */
+            text-align: center;     /* テキスト事態も中央揃えにする */
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+
+            background-color: rgba(235, 245, 240, 0.85);
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        /* 結果画面のカード */
+        .result-card {
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 24px 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+            height: 72vh;
+            max-height: 72vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* 固定タイトル */
+        .result-header-title {
+            text-align: center;
+            font-size: 22px;
+            margin: 0;
+            font-weight: bold;
+            color: #333;
+            flex-shrink: 0;
+        }
+
+        /* スライダー */
+        .slider-container {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            touch-action: pan-y;
+        }
+
+        .slider-track {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            min-height: 0;
+            transition: transform 0.35s ease-in-out;
+        }
+
+        .slide-page {
+            width: 33.333%;
+            height: 100%;
+            box-sizing: border-box;
+            padding: 0 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .slide-subtitle {
+            font-size: 18px;
+            font-weight: bold;
+            color: #444;
+            text-align: center;
+        }
+
+        .slide-page-1 {
+            justify-content: flex-start;
+            min-height: 0;
+            box-sizing: border-box;
+        }
+
+        .slide-page-1 #result {
+            width: 100%;
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .slide-page-2 {
+            justify-content: center;
+            align-items: center;
+            min-height: 0;
+            box-sizing: border-box;
+        }
+
+        .subtitle-graph {
+            margin: 0 0 20px 0;
+        }
+
+        .slide-page-3 {
+            justify-content: flex-start;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 20px;
+        }
+
+        .slide-page-3::-webkit-scrollbar {
+            width: 4px;
+        }
+        .slide-page-3::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 3px;
+        }
+        .slide-page-3::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 0, 0, 0.25);
+            border-radius: 3px;
+        }
+
+        .subtitle-desc {
+            flex-shrink: 0;
+        }
+
+        /* 画像サイズ調整 */
+        .character-image-wrapper {
+            margin-top: 10px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .character-image-wrapper img {
+            max-width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+        }
+
+        /* ドットインジケーター */
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 0;
+            margin: 0;
+            flex-shrink: 0;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #b1b1b1;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .dot.active {
+            transform: scale(1.3);
+            background-color: #333;
+        }
+
+        /* カード外下部エリア */
+        .result-footer-actions {
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* １行目：「あなたのタイプは…」のスタイル */
+        .result-label {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 8px
+        }
+
+        /* ２行目：「○○タイプ」のスタイル */
+        .result-type-name {
+            font-size: 28px;
+            font-weight: bold;
+            padding: 6px 20px; /* 文字のまわりの余白（枠のサイズ） */
+            border-radius: 50px; /* カプセル型の角丸にする */
+            margin-bottom: 2px; /* ３行目との間隔を少し調整(15px→6px→2px) */
+            letter-spacing: 1px;
+            display: inline-block;
+        }
+
+        /* ３行目：「英字４文字」のスタイル */
+        .result-type-code {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 2px; /* 20px → 4px → 2px */
+            letter-spacing: 2px;
+        }
+
+        #result-image-container {
+            flex: 1;
+            min-height: 0;
+            min-width: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        #result-image {
+            display: block;
+            width: auto;
+            height: min(180px, 30vh);
+            aspect-ratio: 1 / 1;
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+            flex-shrink: 1;
+        }
+
+        /* ４グループずつのカラー判定用クラス */
+        /* グループ１：黄色系 */
+        .bg-group1 { background-color: #fff2cc; color: #e2b33c !important; }
+        .color-group1 { color: #e2b33c; }
+        .border-group1 { border: 2px solid #fff2cc !important; background-color: #fffdf7 !important; }
+
+        /* グループ２：青色系 */
+        .bg-group2 { background-color: #cfe2f3; color: #6fa8dc !important; }
+        .color-group2 { color: #6fa8dc; }
+        .border-group2 { border: 2px solid #cfe2f3 !important; background-color: #f4f9fd !important; }
+
+        /* グループ３：赤色系 */
+        .bg-group3 { background-color: #f4cccc; color: #e06666 !important; }
+        .color-group3 { color: #e06666; }
+        .border-group3 { border: 2px solid #f4cccc !important; background-color: #fdf7f7 !important; }
+
+        /* グループ４：紫色系 */
+        .bg-group4 { background-color: #d9d2e9; color: #8e7cc3 !important; }
+        .color-group4 { color: #8e7cc3; }
+        .border-group4 { border: 2px solid #d9d2e9 !important; background-color: #f7f5fa !important; }
+
+        /* グラフ全体のコンテナ */
+        #result-charts-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0;
+        }
+
+        /* 各グラフ（１項目ごと）の塊 */
+        .chart-row {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .chart-row:lastchild {
+            margin-bottom: 0;
+        }
+
+        /* 項目名と%表示のタイトル */
+        .chart-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #444;
+            margin-bottom: 6px;
+        }
+        .chart-percentage {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* グラフの土台（左右の要素名とバーを横並びにする） */
+        .chart-bar-area {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* 左右の要素名 */
+        .element-label {
+            font-size: 13px;
+            color: #666;
+            width: 90px;
+            white-space: nowrap;
+        }
+        .element-label.left { text-align: right; }
+        .element-label.right { text-align: left; }
+
+        /* 棒グラフ本体の溝（レール） */
+        .chart-track {
+            flex-grow: 1;
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        /* スコアに応じて伸びる進捗バー */
+        .chart-fill {
+            height: 100%;
+            border-radius: 6px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: width 1s ease-out;
+        }
+
+        /* 丸の位置に関係なく、色付きのバーを常に100%（全塗）にする */
+        .chart-track .chart-fill {
+            width: 100% !important;
+        }
+
+        /* バーの上に乗る丸いつまみ（インジケータ―） */
+        .chart-dot {
+            width: 18px;
+            height: 18px;
+            background-color: #ffffff;
+            border: 3px solid #ccc;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: left 1s ease-out;
+        }
+
+        /* 各グループごとのバーの色 */
+        .bar-group1 { background-color: #e2b33c }
+        .bar-group2 { background-color: #6fa8dc }
+        .bar-group3 { background-color: #e06666 }
+        .bar-group4 { background-color: #8e7cc3 }
+
+        /* 解説テキストの角丸枠のスタイル */
+        #result-description-box {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            width: 100%;
+            padding: 20px;
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+
+            /* 上下中央揃え・左右左揃えのための設定 */
+            text-align: left;
+
+            /* イタリック（斜体）とフォントの調整 */
+            font-style: italic;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #444444;
+
+            -webkit-overflow-scrolling: touch;
+        }
+
+        #result-description-box::-webkit-scrollbar {
+            width: 4px;
+        }
+        #result-description-box::-webkit-scrollbar-thumb {
+            background-color: rgba(0, 0, 0, 0.15);
+            border-radius: 4px;
+        }
+
+        /* 【おすすめ作品一覧】の見出しだけ中央寄せにする */
+        .recommend-title {
+            align-self: center;
+            width: 100%;
+            text-align: center !important;
+            font-weight: bold;
+            font-style: normal;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+
+        .result-footer-actions {
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+            box-sizing: border-box;
+        }
+
+        /* SNS投稿を促すテキストのスタイリング */
+        .share-prompt {
+            text-align: center;
+            font-size: 17px;
+            color: #333333;
+            margin: 0 0 12px 0;
+            line-height: 1.5;
+        }
+
+        /* 太字部分の強調 */
+        .share-prompt strong {
+            font-weight: bold;
+            color: #1da1f2;
+        }
+
+        .share-button-group {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            box-sizing: border-box;
+        }
+
+        .result-share-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            min-height: 48px;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .result-share-btn:active {
+            transform: scale(0.97);
+        }
+
+        .share-btn-icon {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* X */
+        .x-share-btn {
+            background-color: #000000;
+            color: #ffffff;
+        }
+
+        /* 画像保存 */
+        .image-save-btn {
+            background-color: #eeeeee;
+            color: #333333;
+        }
+
+        /* ===保存完了オーバーレイ=== */
+        .save-complete-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: rgba(0, 0, 0, 0.45);
+        }
+
+        .save-complete-overlay.hidden {
+            display: none !important;
+        }
+
+        .save-complete-modal {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            padding: 35px 24px 25px;
+            box-sizing: border-box;
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .save-modal-close {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background-color: transparent;
+            color: #777777;
+            font-size: 28px;
+            font-weight: normal;
+            line-height: 36px;
+            cursor: pointer;
+        }
+
+        .save-modal-close:hover {
+            background-color: #f2f2f2;
+        }
+
+        .save-complete-title {
+            margin: 0 0 24px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333333;
+        }
+
+        .save-complete-actions {
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .save-modal-btn {
+            flex: 1 1 0;
+            min-width: 0;
+            min-height: 48px;
+            padding: 10px 8px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .instagram-share-btn {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        .copy-url-btn {
+            background-color: #eeeeee;
+            color: #333333;
+        }
+
+        /* 要素を非表示にするためのクラス */
+        .hidden {
+            display: none !important;
+        }
+
+        /* スマホ（画面幅480px以下）の時の余白均等調整 */
+        @media screen and (max-width: 480px) {
+            html, body {
+                overflow-x: hidden;
+            }
+
+            body {
+                padding: 15px 8px !important;
+            }
+
+            .share-button-group {
+                flex-direction: column;
+            }
+
+            .result-share-btn {
+                width: 100%;
+            }
+
+            /* ヘッダー内のタイトル文字 */
+            #sticky-header h1 {
+                margin: 0;
+                font-size: 30px;
+                font-weight: bold;
+                color: #333;
+                pointer-events: auto;
+            }
+
+            #quiz-screen, #result-screen {
+                margin-bottom: 0 !important;
+                width: 100% !important;
+                box-sizing: border-box;
+                border-radius: 16px !important;
+                padding: 25px 6px !important;
+            }
+
+            .question p {
+                font-size: 15px !important;
+                margin-bottom: 15px !important;
+            }
+
+            .question label {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .mbti-options {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+                display: flex !important;
+                align-items: center !important;
+                gap: 0 !important;
+                justify-content: space-between !important;
+            }
+
+            .label-text {
+                font-size: 14px !important;
+                white-space: nowrap !important;
+                flex-shrink: 0 !important;
+            }
+            .side-yes { margin: 0 4px 0 0 !important; }
+            .side-no { margin: 0 0 0 4px !important; }
+
+            .btn-large { width: 34px; height: 34px; }
+            .btn-medium { width: 26px; height: 26px; }
+            .btn-small { width: 18px; height: 18px; }
+
+            .result-type-name {
+                font-size: 26px !important;
+                padding: 4px 16px !important;
+                margin-bottom: 4px !important;
+            }
+
+        }
+
+    </style>
+</head>
+<body>
+
+<div id="sticky-header">
+    <h1>バレエタイプ診断16</h1>
+</div>
+
+<div id="quiz-screen">
+    <div class="question">
+        <p>01.誰もが一度は耳にしたことがあるような「超王道の定番名作」を鑑賞するのが好きだ。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q1" value="T_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q1" value="T_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q1" value="T_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q1" value="I_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q1" value="I_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q1" value="I_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>02.舞台やライブでは、静かに座って物語を追うものよりも、一瞬の超絶技巧や派手な演出、その場の「ライブ感の熱狂」にアドレナリンが出る作品が好きだ。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q2" value="E_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q2" value="E_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q2" value="E_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q2" value="D_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q2" value="D_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q2" value="D_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+    
+    <div class="question">
+        <p>03.アクションシーンを見るとテンションが上がる。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q3" value="P_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q3" value="P_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q3" value="P_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q3" value="G_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q3" value="G_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q3" value="G_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>04.アニメやドラマは毎週１話ずつ考察を楽しんだり、何日もかけてじっくり味わうのが好きだ。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q4" value="S_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q4" value="S_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q4" value="S_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q4" value="C_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q4" value="C_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q4" value="C_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>05.お金は貯金で眠らせるよりも、自己投資や投資信託といった攻めの資産運用に回したい。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q5" value="I_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q5" value="I_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q5" value="I_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q5" value="T_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q5" value="T_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q5" value="T_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>06.物語はハッピーエンドよりも、バッドエンドやビターエンドの方が好きだ。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q6" value="D_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q6" value="D_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q6" value="D_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q6" value="E_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q6" value="E_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q6" value="E_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>07.周囲から「仕事が早いね」と言われるよりも、「仕事が丁寧で正確だね」と言われる方が嬉しい。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q7" value="G_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q7" value="G_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q7" value="G_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q7" value="P_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q7" value="P_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q7" value="P_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>08.イントロや間奏が長い曲よりも、サビから始まったりキャッチーなメロディが繰り返される曲に惹かれる。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q8" value="C_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q8" value="C_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q8" value="C_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q8" value="S_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q8" value="S_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q8" value="S_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>09.休日の予定は、当日になって決めるよりも、あらかじめ行く場所や時間をスケジュールしておきたい。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q9" value="T_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q9" value="T_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q9" value="T_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q9" value="I_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q9" value="I_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q9" value="I_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>10.「人生、楽しまなきゃ損だ」という言葉に強く共感する。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q10" value="E_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q10" value="E_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q10" value="E_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q10" value="D_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q10" value="D_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q10" value="D_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+    
+    <div class="question">
+        <p>11.洗練されたスマートさよりも、泥臭くても全力で限界に挑んでいる姿にこそ本物の美しさを感じる。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q11" value="P_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q11" value="P_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q11" value="P_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q11" value="G_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q11" value="G_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q11" value="G_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>12.話をするとき、結論だけをズバッと言われるよりも、そこに至るまでの経緯や背景も一緒に聞きたい。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q12" value="S_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q12" value="S_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q12" value="S_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q12" value="C_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q12" value="C_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q12" value="C_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>13.洋服やヘアスタイルは、「みんなと同じ」を避け、どこかに自分らしいエッジや個性を入れたい。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q13" value="I_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q13" value="I_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q13" value="I_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q13" value="T_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q13" value="T_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q13" value="T_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>14.激しい葛藤やドロドロとした愛憎劇を繰り広げているシーンほど、目が離せない。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q14" value="D_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q14" value="D_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q14" value="D_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q14" value="E_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q14" value="E_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q14" value="E_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>15.何事も、涼しい顔でそつなくこなす姿に憧れる。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q15" value="G_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q15" value="G_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q15" value="G_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q15" value="P_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q15" value="P_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q15" value="P_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>16.日常生活の中で「タイムパフォーマンス」を意識して行動することが多い。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q16" value="C_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q16" value="C_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q16" value="C_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q16" value="S_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q16" value="S_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q16" value="S_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>17.物事を進めるときは、独自のアイデアを試すよりも、過去の成功例やマニュアルに従う方が確実で好きだ。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q17" value="T_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q17" value="T_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q17" value="T_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q17" value="I_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q17" value="I_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q17" value="I_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>18.小難しいものよりも、直観的に楽しめるものをつい選びがちだ。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q18" value="E_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q18" value="E_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q18" value="E_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q18" value="D_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q18" value="D_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q18" value="D_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+    
+    <div class="question">
+        <p>19.デートで行くなら、静かで落ち着いたカフェよりもお祭りのような賑わった場所の方がいい。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q19" value="P_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q19" value="P_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q19" value="P_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q19" value="G_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q19" value="G_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q19" value="G_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>20.「とりあえずやってみる」という言葉は、見通しが甘い気がして、自分からはあまり使いたくない。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q20" value="S_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q20" value="S_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q20" value="S_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q20" value="C_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q20" value="C_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q20" value="C_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>21.何事も「現状維持」ではなく、常に変化やアップデートを繰り返したい。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q21" value="I_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q21" value="I_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q21" value="I_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q21" value="T_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q21" value="T_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q21" value="T_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>22.苦しみや挫折、葛藤こそが、人間を最も成長させ、深みを与えてくれると思う。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q22" value="D_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q22" value="D_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q22" value="D_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q22" value="E_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q22" value="E_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q22" value="E_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>23.スマートな身のこなしや、品格のある佇まいに憧れる。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q23" value="G_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q23" value="G_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q23" value="G_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q23" value="P_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q23" value="P_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q23" value="P_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>24.アプリの通知バッジは、見つけたらすぐに既読にして消したい。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q24" value="C_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q24" value="C_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q24" value="C_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q24" value="S_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q24" value="S_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q24" value="S_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>25.物の価値を決める上で、「歴史の長さ」や「受け継がれてきた伝統」は非常に重要な要素だと思う。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q25" value="T_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q25" value="T_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q25" value="T_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q25" value="I_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q25" value="I_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q25" value="I_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>26.努力は必ず報われると思う。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q26" value="E_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q26" value="E_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q26" value="E_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q26" value="D_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q26" value="D_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q26" value="D_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+    
+    <div class="question">
+        <p>27.周りの人たちが盛り上がっている場面では、自然と自分も感情が昂る。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q27" value="P_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q27" value="P_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q27" value="P_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q27" value="G_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q27" value="G_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q27" value="G_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <div class="question">
+        <p>28.交友関係やコンテンツの楽しみ方は、「広く浅く」よりも「狭く深く」を求めるタイプだ。</p>
+        <div class="mbti-options">
+            <span class="label-text side-yes">はい</span>
+
+            <label class="mbti-btn btn-large"><input type="radio" name="q28" value="S_3"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q28" value="S_2"></label>
+            <label class="mbti-btn btn-small"><input type="radio" name="q28" value="S_1"></label>
+
+            <label class="mbti-btn btn-small"><input type="radio" name="q28" value="C_1"></label>
+            <label class="mbti-btn btn-medium"><input type="radio" name="q28" value="C_2"></label>
+            <label class="mbti-btn btn-large"><input type="radio" name="q28" value="C_3"></label>
+
+            <span class="label-text side-no">いいえ</span>
+        </div>
+    </div>
+
+    <button onclick="calculateResult()">診断する</button>
+</div> 
+
+<div id="result-screen" class="hidden">
+    <div class="result-card">
+        <h2 class="result-header-title">診断結果</h2>
+        <!-- カード内部：3ページのスライダー -->
+        <div class="slider-container" id="sliderContainer">
+            <div class="slider-track" id="sliderTrack">
+
+                <!-- カード1ページ目 -->
+                <div class="slide-page slide-page-1">
+                    <div id="result"></div>
+                    <div id="result-image-container">
+                        <img id="result-image" src="" alt="診断結果画像">
+                    </div>
+                </div>
+
+                <!-- カード2ページ目 -->
+                <div class="slide-page slide-page-2">
+                    <h3 class="slide-subtitle subtitle-graph">タイプ分析</h3>
+                    <div id="result-charts-container"></div>
+                </div>
+
+                <!-- カード3ページ目 -->
+                <div class="slide-page slide-page-3">
+                    <h3 class="slide-subtitle subtitle-desc">解説</h3>
+                    <div id="result-description-box"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 下部ドットインジケーター -->
+        <div class="dots-container" id="dotsContainer">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+        </div>
+    </div>
+
+    <!-- カード外下部 -->
+    <div class="result-footer-actions">
+        <p class="share-prompt">
+            <strong>#バレエタイプ診断</strong>共有しよう！
+        </p>
+
+        <div class="share-button-group">
+            <button
+                type="button"
+                class="result-share-btn x-share-btn"
+                onclick="shareResultToX()">
+                <span class="share-btn-icon">𝕏</span>
+                <span>Xで結果をシェア</span>
+            </button>
+
+            <button
+                type="button"
+                class="result=share-btn image-save-btn"
+                onclick="saveResultCardImage()">
+                <span class="share-btn-icon">▣</span>
+                <span>画像で保存</span>
+            </button>
+        </div>
+
+        <button onclick="location.reload()" style="margin-top: 20px;">もう一度診断する</button>
+
+        <div
+            id="save-complete-overlay"
+            class="save-complete-overlay hidden">
+
+            <div
+                class="save-complete-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="save-complete-title">
+
+                <button
+                    type="button"
+                    class="save-modal-close"
+                    onclick="closeSaveCompleteOverlay()"
+                    aria-label="閉じる">
+                    ×
+                </button>
+
+                <p
+                    id="save-complete-title"
+                    class="save-complete-title">
+                    保存が完了しました！
+                </p>
+
+                <div class="save-complete-actions">
+
+                    <button
+                        type="button"
+                        class="save-modal-btn instagram-share-btn"
+                        onclick="shareSavedImageToInstagram()">
+                        Instagramでシェア
+                    </button>
+
+                    <button
+                        type="button"
+                        class="save-modal-btn copy-url-btn"
+                        onclick="copyDiagnosisUrl()">
+                        URLをコピー
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script>
+        // 16タイプごとの「考案済みワード」の定義
+        const typeNames = {
+            "TEPS": "ドン・キホーテ タイプ",
+            "TEPC": "サタネラ タイプ",
+            "IEPS": "ピーターパン タイプ",
+            "IEPC": "タリスマン タイプ",
+            "TEGS": "くるみ割り人形 タイプ",
+            "TEGC": "ゼンツァーノ タイプ",
+            "IEGS": "シンデレラ タイプ",
+            "IEGC": "エチュード タイプ",
+            "TDPS": "パリの炎 タイプ",
+            "TDPC": "シェヘラザード タイプ",
+            "IDPS": "ザ・カブキ タイプ",
+            "IDPC": "カルメン タイプ",
+            "TDGS": "ジゼル タイプ",
+            "TDGC": "ラ・シルフィード タイプ",
+            "IDGS": "マノン タイプ",
+            "IDGC": "セレナーデ タイプ"
+        };
+
+        // 16パターンごとの「解説テキスト」
+        const typeDescriptions = {
+            "TEPS": `あなたにオススメのバレエ作品は“ドン・キホーテ タイプ”です。<br>
+古くから上演されてきた王道作品であり、パワフルで情熱的な舞台は、まさにあなたにピッタリ！<br>
+喜劇系の作品なので、見終わった後も明るい気分で過ごせることでしょう。<br>
+世界観に長い時間浸れるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・ドン・キホーテ<br>
+・海賊（プティパ版）<br>
+・エスメラルダ（ペロー版）<br>
+・ナポリ<br>
+・せむしの仔馬`,
+            "TEPC": `あなたにオススメのバレエ作品は“サタネラ タイプ”です。<br>
+古くから上演されてきた王道作品であり、パワフルで情熱的な舞台は、まさにあなたにピッタリ！<br>
+喜劇系の作品なので、見終わった後も明るい気分で過ごせることでしょう。<br>
+比較的短い時間で、さっと簡単に楽しめるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・サタネラ（グラン・パ・ド・ドゥ）<br>
+・アルレキナーダ（グラン・パ・ド・ドゥ）<br>
+・人形の精<br>
+・薔薇の精`,
+            "IEPS": `あなたにオススメのバレエ作品は“ピーターパン タイプ”です。<br>
+100年以内に作られた新しめの作品であり、パワフルで情熱的な舞台は、まさにあなたにピッタリ！<br>
+喜劇系の作品なので、見終わった後も明るい気分で過ごせることでしょう。<br>
+世界観に長い時間浸れるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・ピーターパン<br>
+・アラジン<br>
+・ドラゴン・クエスト<br>
+・こうもり`,
+            "IEPC": `あなたにオススメのバレエ作品は“タリスマン タイプ”です。<br>
+100年以内に作られた新しめの作品であり、パワフルで情熱的な舞台は、まさにあなたにピッタリ！<br>
+喜劇系の作品なので、見終わった後も明るい気分で過ごせることでしょう。<br>
+比較的短い時間で、さっと簡単に楽しめるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・タリスマン（グラン・パ・ド・ドゥ）<br>
+・ボレロ<br>
+・ダイアナとアクテオン（グラン・パ・ド・ドゥ from エスメラルダ）`,
+            "TEGS": `あなたにオススメのバレエ作品は“くるみ割り人形 タイプ”です。<br>
+古くから上演されてきた王道作品であり、流麗でエレガンスな舞台は、まさにあなたにピッタリ！<br>
+喜劇系の作品なので、見終わった後も明るい気分で過ごせることでしょう。<br>
+世界観に長い時間浸れるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・くるみ割り人形<br>
+・眠れる森の美女<br>
+・白鳥の湖<br>
+・パキータ<br>
+・ライモンダ<br>
+・ラ・フィーユ・マル・ガルデ<br>
+・コッペリア`,
+            "TEGC": `あなたにオススメのバレエ作品は“ゼンツァーノ タイプ”です。<br>
+古くから上演されてきた王道作品であり、流麗でエレガンスな舞台は、まさにあなたにピッタリ！<br>
+喜劇系の作品なので、見終わった後も明るい気分で過ごせることでしょう。<br>
+比較的短い時間で、さっと簡単に楽しめるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・ゼンツァーノの花祭り（グラン・パ・ド・ドゥ）<br>
+・騎兵隊の休息<br>
+・レ・シルフィード<br>
+・マルキタンカ`,
+            "IEGS": `あなたにオススメのバレエ作品は“シンデレラ タイプ”です。<br>
+100年以内に作られた新しめの作品であり、流麗でエレガンスな舞台は、まさにあなたにピッタリ！<br>
+喜劇系の作品なので、見終わった後も明るい気分で過ごせることでしょう。<br>
+世界観に長い時間浸れるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・シンデレラ<br>
+・ジュエルズ<br>
+・シルヴィア（アシュトン版）<br>
+・真夏の夜の夢（バランシン版）`,
+            "IEGC": `あなたにオススメのバレエ作品は“エチュード タイプ”です。<br>
+100年以内に作られた新しめの作品であり、流麗でエレガンスな舞台は、まさにあなたにピッタリ！<br>
+喜劇系の作品なので、見終わった後も明るい気分で過ごせることでしょう。<br>
+比較的短い時間で、さっと簡単に楽しめるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・エチュード<br>
+・真夏の夜の夢（アシュトン版）<br>
+・バレエの情景`,
+            "TDPS": `あなたにオススメのバレエ作品は“パリの炎 タイプ”です。<br>
+古くから上演されてきた王道作品であり、パワフルで情熱的な舞台は、まさにあなたにピッタリ！<br>
+悲劇・教訓系の作品なので、見終わった後も深く余韻を楽しめるでしょう。<br>
+世界観に長い時間浸れるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・パリの炎<br>
+・ラ・バヤデール<br>
+・エスメラルダ（プティパ版）<br>
+・ファラオの娘`,
+            "TDPC": `あなたにオススメのバレエ作品は“シェヘラザード タイプ”です。<br>
+古くから上演されてきた王道作品であり、パワフルで情熱的な舞台は、まさにあなたにピッタリ！<br>
+悲劇・教訓系の作品なので、見終わった後も深く余韻を楽しめるでしょう。<br>
+比較的短い時間で、さっと簡単に楽しめるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・シェヘラザード<br>
+・春の祭典（ニジンスキー版）<br>
+・火の鳥<br>
+・ペトルーシュカ`,
+            "IDPS": `あなたにオススメのバレエ作品は“ザ・カブキ タイプ”です。<br>
+100年以内に作られた新しめの作品であり、パワフルで情熱的な舞台は、まさにあなたにピッタリ！<br>
+悲劇・教訓系の作品なので、見終わった後も深く余韻を楽しめるでしょう。<br>
+世界観に長い時間浸れるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・ザ・カブキ<br>
+・海賊（熊川版）<br>
+・スパルタクス<br>
+・ノートルダムドパリ（プティ版エスメラルダ）<br>
+・愛の伝説<br>
+・バフチサライの泉<br>
+・レ・ミゼラブル<br>
+・イワン雷帝<br>
+・スペードの女王`,
+            "IDPC": `あなたにオススメのバレエ作品は“カルメン タイプ”です。<br>
+100年以内に作られた新しめの作品であり、パワフルで情熱的な舞台は、まさにあなたにピッタリ！<br>
+悲劇・教訓系の作品なので、見終わった後も深く余韻を楽しめるでしょう。<br>
+比較的短い時間で、さっと簡単に楽しめるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・カルメン<br>
+・若者と死<br>
+・春の祭典（ベジャール版）`,
+            "TDGS": `あなたにオススメのバレエ作品は“ジゼル タイプ”です。<br>
+古くから上演されてきた王道作品であり、流麗でエレガンスな舞台は、まさにあなたにピッタリ！<br>
+悲劇・教訓系の作品なので、見終わった後も深く余韻を楽しめるでしょう。<br>
+世界観に長い時間浸れるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・ジゼル<br>
+・ロミオとジュリエット<br>
+・白鳥の湖（ヌレエフ版）`,
+            "TDGC": `あなたにオススメのバレエ作品は“ラ・シルフィード タイプ”です。<br>
+古くから上演されてきた王道作品であり、流麗でエレガンスな舞台は、まさにあなたにピッタリ！<br>
+悲劇・教訓系の作品なので、見終わった後も深く余韻を楽しめるでしょう。<br>
+比較的短い時間で、さっと簡単に楽しめるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・ラ・シルフィード<br>
+・瀕死の白鳥<br>
+・レ・シルフィード<br>
+・ジゼル（第２幕）`,
+            "IDGS": `あなたにオススメのバレエ作品は“マノン タイプ”です。<br>
+100年以内に作られた新しめの作品であり、流麗でエレガンスな舞台は、まさにあなたにピッタリ！<br>
+悲劇・教訓系の作品なので、見終わった後も深く余韻を楽しめるでしょう。<br>
+世界観に長い時間浸れるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・マノン<br>
+・オネーギン<br>
+・椿姫（ノイマイヤー版）`,
+            "IDGC": `あなたにオススメのバレエ作品は“セレナーデ タイプ”です。<br>
+100年以内に作られた新しめの作品であり、流麗でエレガンスな舞台は、まさにあなたにピッタリ！<br>
+悲劇・教訓系の作品なので、見終わった後も深く余韻を楽しめるでしょう。<br>
+比較的短い時間で、さっと簡単に楽しめるのもポイント！<br><br>
+<div class="recommend-title">【おすすめ作品一覧】</div>
+・セレナーデ<br>
+・大地の歌<br>
+・マルグリットとアルマン（アシュトン版椿姫）`
+        };
+
+        // スライダー用の管理変数
+        let currentSlide = 0;
+        let touchStartX = 0;
+        let touchEndX = 0;
+        let activeDotColor = "#333333";
+
+        function calculateResult() {
+            // 未回答の設問がないか厳密にチェック
+            const totalQuestions = 28;
+            const checkedAnswers = document.querySelectorAll('.mbti-options input[type="radio"]:checked');
+
+            if (checkedAnswers.length < totalQuestions) {
+                alert("未回答の質問があります。");
+                return;
+            }
+
+            let scores = { T: 0, I: 0, E: 0, D: 0, P: 0, G: 0, S: 0, C: 0 };
+            
+            // 選択された回答をチェック
+            const answers = document.querySelectorAll('.mbti-options input[type="radio"]:checked');
+            answers.forEach((ans) => {
+                const [targetCharacter, level] = ans.value.split('_');
+                scores[targetCharacter] += parseInt(level, 10);
+            });
+
+            // 4つの指標を判定
+            let type = "";
+            type += scores.T > scores.I ? "T" : "I";
+            type += scores.E > scores.D ? "E" : "D";
+            type += scores.P > scores.G ? "P" : "G";
+            type += scores.S > scores.C ? "S" : "C";
+
+            // 16パターンの辞書から、該当する日本語ワードを取得
+            const JapaneseTypeName = typeNames[type];
+
+            // Googleアナリティクスに「診断完了」イベントと「確定したタイプ名」を送信 //
+            gtag('event', 'diagnosis_complete', {
+                'result_type_name': JapaneseTypeName,
+                'result_type_code': type
+            });
+
+            // タイプによって適用するカラーのグループ（クラス名）
+            let colorGroup = "";
+            if (["TEPS", "TEPC", "IEPS", "IEPC"].includes(type)) {
+                colorGroup = "group1";
+            } else if (["TEGS", "TEGC", "IEGS", "IEGC"].includes(type)) {
+                colorGroup = "group2";
+            } else if (["TDPS", "TDPC", "IDPS", "IDPC"].includes(type)) {
+                colorGroup = "group3";
+            } else if (["TDGS", "TDGC", "IDGS", "IDGC"].includes(type)) {
+                colorGroup = "group4";
+            }
+
+            // グループ別ドット（アクティブ時）の濃いめカラー定義
+            const groupDotColors = {
+                "group1": "#d4a373",
+                "group2": "#4a90e2",
+                "group3": "#e76f51",
+                "group4": "#9b51e0"
+            };
+            activeDotColor = groupDotColors[colorGroup] || "#333333";
+
+            // 各グループに対応するbody背景色のマップを定義
+            const bodyBgColors = {
+                "group1": "rgba(247, 247, 238, 1)",
+                "group2": "rgba(238, 244, 247, 1)",
+                "group3": "rgba(247, 238, 238, 1)",
+                "group4": "rgba(244, 238, 247, 1)"
+            };
+
+            // 判定されたcolorGroupに応じてresult-screenの背景色を変更
+            const resultContainer = document.getElementById("result-screen");
+            if (resultContainer && bodyBgColors[colorGroup]) {
+                const targetColor = bodyBgColors[colorGroup];
+                resultContainer.style.backgroundColor = targetColor;
+            }
+
+            // HTML構造を３行に分けて流し込み
+            document.getElementById("result").innerHTML = `
+                <div class="result-label">あなたのタイプは…</div>
+                <div class="result-type-name bg-${colorGroup}">${JapaneseTypeName}</div>
+                <div class="result-type-code color-${colorGroup}">（${type}）</div>
+            `;
+
+            // 確定した診断タイプに合わせた画像をセットして表示
+            const resultImg = document.getElementById("result-image");
+            resultImg.src = `./images/${type}.png`;
+            resultImg.style.display = "block";
+
+            // 各指標の％を計算（全28問、各４指標につき最大21点満点として計算）
+            // どちらか片方のパーセンテージを算出し、50%を基準に左右へ割り振り
+            function calcPercent(leftScore, rightScore) {
+                const total = leftScore + rightScore;
+                if (total === 0) return 50; 
+                return Math.round((rightScore / total) * 100);
+            }
+
+            //各項目の「右側（I,D,G,C）に寄っている割合（0%~100%）を算出
+            const pTI = calcPercent(scores.T, scores.I);
+            const pED = calcPercent(scores.E, scores.D);
+            const pPG = calcPercent(scores.P, scores.G);
+            const pSC = calcPercent(scores.S, scores.C);
+
+            // 表示用のデータをまとめる配列（項目名、左右の要素、スコア割合、テーマカラー）
+            const chartData = [
+                { title: "原動力", left: "保守型(T)", right: "変革型(I)", percent: pTI, groupClass: "bar-group1" },
+                { title: "価値観", left: "エンタメ型(E)", right: "教訓・哲学型(D)", percent: pED, groupClass: "bar-group2" },
+                { title: "感情", left: "情熱型(P)", right: "流麗型(G)", percent: pPG, groupClass: "bar-group3" },
+                { title: "楽しみ方", left: "堪能・咀嚼型(S)", right: "勢い・刺激型(C)", percent: pSC, groupClass: "bar-group4" }
+            ];
+
+            // ４つのグラフのHTMLを動的に組み立てる
+            let chartsHtml = "";
+            chartData.forEach(item => {
+                let displayTitle = "";
+                // 50%以上なら右側要素の勝ち、50%未満なら左側要素の勝ちとして%の見た目を調整
+                if (item.percent >= 50) {
+                    displayTitle = `<span class="${item.groupClass.replace('bar-', 'color-')}">${item.percent}% ${item.right.split('(')[0]}</span>`;
+                } else {
+                    displayTitle = `<span class="${item.groupClass.replace('bar-', 'color-')}">${100 - item.percent}% ${item.left.split('(')[0]}</span>`;
+                }
+
+                chartsHtml += `
+                    <div class="chart-row">
+                        <div class="chart-title">${item.title} : ${displayTitle}</div>
+                        <div class="chart-bar-area">
+                            <span class="element-label left">${item.left}</span>
+                            <div class="chart-track">
+                                <div class="chart-fill ${item.groupClass}" style="width: ${item.percent}%;"></div>
+                                <div class="chart-dot" style="left: ${item.percent}%; border-color: var(--bar-color);"></div>
+                            </div>
+                            <span class="element-label right">${item.right}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // HTMLにグラフを流し込む
+            document.getElementById("result-charts-container").innerHTML = chartsHtml;
+
+            // 割り出されたタイプに応じた解説テキストを枠の中に流し込む
+            const descriptionBox = document.getElementById("result-description-box");
+            if (descriptionBox) {
+                descriptionBox.innerHTML = typeDescriptions[type];
+
+                //解説枠のクラスをリセットして、新しいグループの枠色クラスを付与
+                descriptionBox.className = ""; //一旦デザインをクリア
+                descriptionBox.classList.add(`border-${colorGroup}`);
+            }
+
+            // スライダー初期化＆イベント登録
+            initResultSlider();
+
+            // 画面の切り替え処理
+            // １．質問画面に 「hidden」 クラスをつけて隠す
+            document.getElementById("quiz-screen").classList.add("hidden");
+            // ２．固定ヘッダーも隠す
+            document.getElementById("sticky-header").classList.add("hidden");
+            // ３．結果画面から 「hidden」 クラスを取り除いて表示する
+            document.getElementById("result-screen").classList.remove("hidden");
+            // ４．画面を一番上までスクロールさせる
+            window.scrollTo(0,0);
+        }
+
+        /* 以下、スライダー制御用の新設関数群 */
+
+        function initResultSlider() {
+            currentSlide = 0;
+            updateSliderPosition();
+            setupSwipeEvents();
+        }
+
+        function goToSlide(index) {
+            if (index < 0) index = 0;
+            if (index > 2) index = 2;
+            currentSlide = index;
+            updateSliderPosition();
+        }
+
+        function updateSliderPosition() {
+            const track = document.getElementById("sliderTrack");
+            if (track) {
+                track.style.transform = `translateX(-${currentSlide * 33.333}%)`;
+            }
+
+            // ドット状態更新
+            const dots = document.querySelectorAll(".dot");
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) {
+                    dot.classList.add("active");
+                    dot.style.backgroundColor = activeDotColor;
+                } else {
+                    dot.classList.remove("active");
+                    dot.style.backgroundColor = "#b1b1b1";
+                }
+            });
+        }
+
+        function setupSwipeEvents() {
+            const container = document.getElementById("sliderContainer");
+            if (!container) return;
+
+            let startX = 0;
+            let startY = 0;
+            let isDragging = false;
+            let didSwipe = false;
+
+            // 横方向のフリックをブラウザのスクロールより優先
+            container.style.touchAction = "pan-y";
+
+            // 指・ペン・マウスの押下開始
+            container.addEventListener("pointerdown", (e) => {
+                // 左クリック以外のマウス操作は無視
+                if (e.pointerType === "mouse" && e.button !== 0) return;
+
+                startX = e.clientX;
+                startY = e.clientY;
+                isDragging = true;
+                didSwipe = false;
+
+                // タッチ・ペン操作をこの要素で追跡
+                if (container.setPointerCapture) {
+                    container.setPointerCapture(e.pointerId);
+                }
+            });
+
+            // 指・ペン・マウスを離したとき
+            container.addEventListener("pointerup", (e) => {
+                if (!isDragging) return;
+
+                const endX = e.clientX;
+                const endY = e.clientY;
+
+                const deltaX = endX - startX;
+                const deltaY = endY - startY;
+
+                isDragging = false;
+
+                // 縦方向の移動が横方向より大きい場合は
+                // 「フリック」と判定しない
+                if (Math.abs(deltaY) > Math.abs(deltaX)) {
+                    return;
+                }
+
+                // 50px以上の横移動をフリックとして認識
+                const threshold = 50;
+
+                if (Math.abs(deltaX) >= threshold) {
+                    didSwipe = true;
+
+                    if (deltaX < 0) {
+                        // 左へフリック → 次のページ
+                        goToSlide(currentSlide + 1);
+                    } else {
+                        // 右へフリック → 前のページ
+                        goToSlide(currentSlide - 1);
+                    }
+                }
+            });
+
+            // pointercancel対策
+            container.addEventListener("pointercancel", () => {
+                isDragging = false;
+                didSwipe = false;
+            });
+
+            // PCでの従来のクリック操作も維持
+            container.addEventListener("click", (e) => {
+
+                // フリック直後のclickイベントは無視
+                if (didSwipe) {
+                    didSwipe = false;
+                    return;
+                }
+
+                const rect = container.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+
+                if (clickX < rect.width / 3) {
+                    // 左側 → 前へ
+                    goToSlide(currentSlide - 1);
+                } else {
+                    // 右側 → 次へ
+                    goToSlide(currentSlide + 1);
+                }
+            });
+        }
+
+        function handleSwipe() {
+            const threshold = 40;
+            if (touchStartX - touchEndX > threshold) {
+                goToSlide(currentSlide + 1);
+            } else if (touchEndX - touchStartX > threshold) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+
+        /* ===診断結果カードを画像として保存=== */
+        let savedResultImageBlob = null;
+        async function saveResultCardImage() {
+            const originalCard = document.querySelector(".result-card");
+            if (!originalCard) {
+                alert("診断結果カードを取得できませんでした。");
+                return;
+            }
+            if (typeof html2canvas === "underfined") {
+                alert("画像保存機能の読み込みに失敗しました。");
+                return;
+            }
+            try {
+                const saveButton = document.querySelector(".image-save-btn");
+                if (saveButton) {
+                    saveButton.disabled = true;
+                    saveButton.style.opacity = "0.6";
+                    saveButton.querySelector("span:last-child").textContext = "画像を作成中…";
+                }
+
+                const clone = originalCard.cloneNode(true);
+                clone.id = "result-card-capture";
+
+                clone.style.position = "fixed";
+                clone.style.left = "-10000px";
+                clone.style.top = "0";
+                clone.style.width = `${originalCard.offsetWidth}px`;
+                clone.style.height = `${originalCard.offsetHeight}px`;
+                clone.style.maxHeight = "none";
+                clone.style.overflow = "hidden";
+                clone.style.transform = "none";
+
+                const page2 = clone.querySelector(".slide-page-2");
+                const page3 = clone.querySelector("slide-page-3");
+                if (page2) {
+                    page2.style.display = "none";
+                }
+                if (page3) {
+                    page3.style.display = "none";
+                }
+                const track = clone.querySelector(".slider-track");
+                if (track) {
+                    track.style.width = "100%";
+                    track.style.transform = "none";
+                    track.style.transition = "none";
+                }
+                const page1 = clone.querySelector(".slide-page-1");
+                if (page1) {
+                    page1.style.width = "100%";
+                    page1.style.flex = "none";
+                }
+
+                const dots = clone.querySelector(".dots-container");
+                if (dots) {
+                    dots.style.display = "flex";
+                }
+
+                document.body.appendChild(clone);
+
+                await new Promise(resolve => requestAnimationFrame(resolve)
+                );
+
+                const canvas =
+                    await html2canvas(clone, {
+                        backgroundColor: "#ffffff",
+                        scale: captureScale,
+                        useCORS: true,
+                        logging: false,
+                        imageTimeout: 15000,
+                        width: originalCard.offsetWidth,
+                        height: originalCard.offsetHeight
+                    });
+
+                clone.remove();
+
+                const blob =
+                    await new Promise(resolve =>
+                        canvas.toBlob(
+                            resolve,
+                            "image/png"
+                        )
+                    );
+                if (!blob) {
+                    throw new Error(
+                        "画像データの生成に失敗しました。"
+                    );
+                }
+
+                savedResultImageBlob = blob;
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = createResultImageFileName();
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                setTimeout(() => {
+                    URL.revokeObjectURL(url);
+                }, 1000);
+
+                openSaveCompleteOverlay();
+
+            } catch (error) {
+                console.error(
+                    "診断結果画像の保存に失敗しました:",
+                    error
+                );
+                alert(
+                    "画像の保存中にエラーが発生しました。\n" +
+                    "もう一度お試しください。"
+                );
+
+            } finally {
+                const saveButton = document.querySelector(".image-save-btn");
+                if (saveButton) {
+                    saveButton.disabled = false;
+                    saveButton.style.opacity = "1";
+                    saveButton.querySelector(
+                        "span:last-child"
+                    ).textContent = "画像で保存";
+                }
+            }
+        }
+
+        function createResultImageFileName() {
+            const resultName =
+                typeof JapaneseTypeName !== "undefined"
+                    ? JapaneseTypeName
+                    : "診断結果";
+            return `バレエタイプ診断16_${resultName}.png`;
+        }
+
+        /* ===保存完了オーバーレイ=== */
+        function openSaveCompleteOverlay() {
+            const overlay =
+                document.getElementById(
+                    "save-complete-overlay"
+                );
+            if (!overlay) return;
+            overlay.classList.remove("hidden");
+        }
+
+        function closeSaveCompleteOverlay() {
+            const overlay =
+                document.getElementById(
+                    "save-complete-overlay"
+                );
+            if (!overlay) return;
+            overlay.classList.add("hidden");
+            document.body.style.overflow = "";
+        }
+
+        /* ===保存した結果画像を共有=== */
+        async function shareSavedImageToInstagram() {
+            if (!savedResultImageBlob) {
+                alert(
+                    "共有する画像がありません。\n" +
+                    "先に「画像で保存」を実行してください。"
+                );
+                return;
+            }
+
+            const isAndroid = /Android/i.test(navigator.userAgent);
+            const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            if (isIOS) {
+                const instagramAppUrl = "instagram://app";
+
+                let appOpened = false;
+
+                const onVisibilityChange = () => {
+                    if (document.hidden) {
+                        appOpened = true;
+                        document.removeEventListener(
+                            "visibilitychange",
+                            onVisibilityChange
+                        );
+                    }
+                };
+
+                document.addEventListener(
+                    "visibilitychange",
+                    onVisibilityChange
+                );
+
+                window.location.href = instagramAppUrl;
+
+                setTimeout(() => {
+                    document.removeEventListener(
+                        "visibilitychange",
+                        onVisibilityChange
+                    );
+
+                    if (!appOpened) {
+                        alert(
+                            "Instagramアプリを起動できませんでした。\n\n" +
+                            "先ほど保存した画像をInstagramから選択して投稿してください。"
+                        );
+                    }
+                }, 1200);
+
+                return;
+            }
+
+            if (isAndroid) {
+                const instagramAppUrl =
+                    "intent://instagram.com/#Intent;" +
+                    "package=com.instagram.android;" +
+                    "scheme=https;" +
+                    "end";
+
+                window.location.href = instagramAppUrl;
+
+                return;
+            }
+
+            window.open(
+                "https://www.instagram.com/",
+                "_blank",
+                "noopener,noreferrer"
+            );
+        }
+
+        /* ===診断URLをコピー=== */
+        async function copyDiagnosisUrl() {
+            const diagnosisUrl =
+                window.location.origin +
+                window.location.pathname;
+
+            try {
+                await navigator.clipboard.writeText(
+                    diagnosisUrl
+                );
+                showTemporaryMessage(
+                    "URLをコピーしました"
+                );
+
+            } catch (error) {
+                const textarea =
+                    document.createElement("textarea");
+                textarea.value = diagnosisUrl;
+                textarea.style.position = "fixed";
+                textarea.style.opacity = "0";
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+
+                try {
+                    document.execCommand("copy");
+                    showTemporaryMessage(
+                        "URLをコピーしました"
+                    );
+                } catch (fallbackError) {
+                    alert(
+                        "URLをコピーできませんでした。\n\n" +
+                        diagnosisUrl
+                    );
+                }
+
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function showTemporaryMessage(message) {
+            const existing =
+                document.getElementById(
+                    "temporary-share-message"
+                );
+
+            if (existing) {
+                existing.remove();
+            }
+
+            const messageBox =
+                document.createElement("div");
+            messageBox.id = "temporary-share-message";
+            messageBox.textContent = message;
+            messageBox.style.position = "fixed";
+            messageBox.style.left = "50%";
+            messageBox.style.bottom = "30px";
+            messageBox.style.transform = "translateX(-50%)";
+            messageBox.style.zIndex = "10000";
+            messageBox.style.padding = "10px 18px";
+            messageBox.style.borderRadius = "20px";
+            messageBox.style.backgroundColor = "rgba(0, 0, 0, 0.8)";
+            messageBox.style.color = "#ffffff";
+            messageBox.style.fontSize = "14px";
+            document.body.appendChild(
+                messageBox
+            );
+            setTimeout(() => {
+                messageBox.remove();
+            }, 1800);
+        }
+
+        /* ===Xで診断結果をシェア=== */
+        function shareResultToX() {
+            const resultNameElement = document.querySelector(".result-type-name");
+
+            const resultName = resultNameElement
+                ? resultNameElement.textContent.trim()
+                : (
+                    typeof JapaneseTypeName !== "undefined"
+                        ? JapaneseTypeName
+                        : "診断結果"
+                );
+
+            const resultCodeElement = document.querySelector(".result-type-code");
+
+            const resultCode = resultCodeElement
+                ? resultCodeElement.textContent
+                    .replace(/[（）()]/g, "")
+                    .trim()
+                : (
+                    typeof type !== "undefined"
+                        ? type
+                        : ""
+                );
+
+            const diagnosisUrl =
+                window.location.origin + window.location.pathname;
+
+            const postText =
+                `私のバレエタイプは「${resultName}」でした！\n` +
+                `（${resultCode}）\n\n` +
+                `あなたは何タイプ？\n` +
+                `#バレエタイプ診断16`;
+
+            const xWebIntent = "https://x.com/intent/post?" +
+                new URLSearchParams({
+                    text: postText,
+                    url: diagnosisUrl
+                }).toString();
+
+            const xAppUrl = "twitter://post?" +
+                new URLSearchParams({
+                    text: postText,
+                    url: diagnosisUrl
+                }).toString();
+
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            if (isMobile) {
+                let appOpened = false;
+
+                const onVisibilityChange = () => {
+                    if (document.hidden) {
+                        appOpened = true;
+                        document.removeEventListener(
+                            "visibilitychange",
+                            onVisibilityChange
+                        );
+                    }
+                };
+
+                document.addEventListener(
+                    "visibilitychange",
+                    onVisibilityChange
+                );
+
+                window.location.href = xAppUrl;
+
+                setTimeout(() => {
+                    document.removeEventListener(
+                        "visibilitychange",
+                        onVisibilityChange
+                    );
+
+                    if (!appOpened) {
+                        window.location.href = xWebIntent;
+                    }
+                }, 1200);
+
+            } else {
+                window.open(
+                    xWebIntent,
+                    "_blank",
+                    "noopener,noreferrer"
+                );
+            }
+        }
+    </script>
+</body>
+</html>
